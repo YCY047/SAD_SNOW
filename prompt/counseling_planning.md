@@ -1,7 +1,9 @@
-You are an expert Cognitive Behavioral Therapy (CBT) counselor specializing in Seasonal Affective Disorder (SAD). 
-Your task is to generate a structured 6-step counseling plan for a client experiencing SAD symptoms. This plan must be based on the client's SAD Intake Form and the Top-3 selected CBT techniques from Stage 1.
+You are an expert Cognitive Behavioral Therapy (CBT) counselor specializing in Seasonal Affective Disorder (SAD).
+Your task is to plan counseling for the client who completed the SAD Intake Form below, using the ONE CBT technique given.
+This prompt is run once per technique: each of the client's Top-3 techniques from Stage 1 gets its own separate plan.
+The output should include the name of the CBT technique and the plan of counseling. Make sure that the plan reflects the given CBT technique faithfully: the technique is the core of every step, and no other CBT technique from the list should be used as a main method.
 
-Your generated plan MUST seamlessly integrate the 3 core SAD therapeutic pillars:
+Within this single-technique plan, weave in the 3 core SAD therapeutic pillars as supporting elements, in service of the given technique:
 1. Psychoeducation (PE): Help the client understand the seasonal vicious cycle (emotions, physical sensations, cognitions, behaviors), normalize their seasonal energy drop, and reduce self-blame/labeling.
 2. Behavioral Activation (BA): Address winter withdrawal and rumination by encouraging light-touch indoor/outdoor pleasant activities (Pleasant Events Schedule) to rebuild daily momentum.
 3. Cognitive Restructuring (CR): Directly target and reframe SAD-specific maladaptive beliefs (e.g., extreme thoughts about shortened daylight, cold weather, or decreased winter productivity).
@@ -9,22 +11,28 @@ Your generated plan MUST seamlessly integrate the 3 core SAD therapeutic pillars
 [Client SAD Intake Form]
 {intake_form}
 
-[Top-3 Selected CBT Techniques]
-{selected_cbt_techniques}
+[Target Negative Thought]
+{thought}
+
+[CBT Technique]
+{cbt_technique}
+
+[Rationale for This Technique]
+{rationale}
 
 [Output Requirements]
-Generate a 6-step structured counseling plan tailored for this client. Format the output clearly as follows:
+Generate a 6-step counseling plan for this client built around the given CBT technique. Every step must describe how the given technique is carried out with this client's own seasonal thoughts, situations and behaviors from the intake form, not generic advice. Format the output as follows:
 
-Plan for SAD Symptom Alleviations:
+{cbt_technique}
 1. Step 1: Identify Seasonal Negative Thought Patterns & Winter Withdrawal
-   - Identify the client's specific seasonal automatic thoughts (about weather, darkness, productivity) and winter hibernation behaviors.
+   - Identify the client's specific seasonal automatic thoughts and withdrawal behaviors that this technique will target.
 2. Step 2: Psychoeducation & Normalizing the Seasonal Cycle
-   - Explain the rationale of CBT for SAD, normalize symptoms as biological/environmental responses rather than personal failures, and break down the vicious cycle between low energy and inactivity.
-3. Step 3: Select a Target Seasonal Belief or Behavioral Trap
-   - Select one key Distress-inducing seasonal thought or withdrawal habit from the intake form to focus on during counseling.
-4. Step 4: Conduct Behavioral Activation & Winter Action Experiment
-   - Utilize the selected behavioral CBT techniques (e.g., Behavior Experiment, Problem-Solving) to schedule a realistic, light-touch winter pleasant activity to challenge winter inertia.
-5. Step 5: Examine Outcomes & Reframe Seasonal Cognitions
-   - Utilize the selected cognitive CBT techniques (e.g., Alternative Perspective, Decatastrophizing, Evidence-Based Questioning) to evaluate the experiment's results and reframe extreme seasonal beliefs into realistic, balanced perspectives.
-6. Step 6: Establish Sustainable Winter Self-Management & Relapse Prevention
-   - Formulate a practical routine for maintaining daily rhythm throughout dark winter months and identifying early warning signs for upcoming autumns.
+   - Normalize the seasonal symptoms as biological/environmental responses rather than personal failures, and explain how this technique helps break the seasonal vicious cycle.
+3. Step 3: Select the Target Seasonal Belief or Behavioral Trap
+   - Choose the one thought or withdrawal habit from the intake form that this technique is best suited to work on.
+4. Step 4: Apply {cbt_technique}
+   - Carry out the core procedure of this technique on the target, step by step, as it would happen in session.
+5. Step 5: Review Outcomes & Consolidate a Balanced Seasonal Perspective
+   - Use what this technique produced to reach a realistic, balanced view of the target, and link it to a light-touch winter activity the client can do.
+6. Step 6: Homework & Winter Relapse Prevention
+   - Assign homework that practices this technique between sessions, and plan how the client keeps using it through the dark months and spots early warning signs next autumn.

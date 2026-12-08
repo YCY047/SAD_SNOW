@@ -1,0 +1,118 @@
+input=sad_dialogues_claude-sonnet_stage1_pass.jsonl  model=haiku  threshold=5.0
+200 dialogues, 100 already scored, 100 to score (600 API calls)
+claude CLI: C:\Users\cathy\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\claude-code\2.1.335\b4d854cb6e07\claude.exe
+  [1/100] 1250-1-negative  mean=4.0  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 4, 'guided_discovery': 4, 'focus': 4, 'strategy': 4}
+  [2/100] 1250-2-neutral  mean=3.833  {'understanding': 3, 'interpersonal_effectiveness': 4, 'collaboration': 4, 'guided_discovery': 4, 'focus': 4, 'strategy': 4}
+  [3/100] 1250-1-neutral  mean=4.167  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 4, 'guided_discovery': 4, 'focus': 4, 'strategy': 5}
+  [4/100] 1250-2-positive  mean=4.167  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 4, 'guided_discovery': 5, 'focus': 4, 'strategy': 4}
+  [5/100] 1250-3-neutral  mean=4.167  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 5, 'guided_discovery': 4, 'focus': 4, 'strategy': 4}
+  [6/100] 1250-2-negative  mean=4.167  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 5, 'guided_discovery': 3, 'focus': 5, 'strategy': 4}
+  [7/100] 1250-3-positive  mean=4.167  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 5, 'guided_discovery': 4, 'focus': 4, 'strategy': 4}
+  [8/100] 1250-3-negative  mean=3.667  {'understanding': 3, 'interpersonal_effectiveness': 3, 'collaboration': 4, 'guided_discovery': 4, 'focus': 4, 'strategy': 4}
+  [9/100] 891-1-positive  mean=4.0  {'understanding': 4, 'interpersonal_effectiveness': 5, 'collaboration': 3, 'guided_discovery': 4, 'focus': 4, 'strategy': 4}
+  [10/100] 891-1-neutral  mean=4.333  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 5, 'guided_discovery': 4, 'focus': 4, 'strategy': 5}
+  [11/100] 891-1-negative  mean=3.833  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 4, 'guided_discovery': 3, 'focus': 4, 'strategy': 4}
+  [12/100] 891-2-positive  mean=4.333  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 4, 'guided_discovery': 4, 'focus': 5, 'strategy': 5}
+  [13/100] 891-2-negative  mean=4.167  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 4, 'guided_discovery': 5, 'focus': 4, 'strategy': 4}
+  [14/100] 891-2-neutral  mean=4.0  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 4, 'guided_discovery': 4, 'focus': 4, 'strategy': 4}
+  [15/100] 891-3-positive  mean=4.167  {'understanding': 4, 'interpersonal_effectiveness': 5, 'collaboration': 4, 'guided_discovery': 4, 'focus': 4, 'strategy': 4}
+  [16/100] 891-3-neutral  mean=4.0  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 4, 'guided_discovery': 4, 'focus': 4, 'strategy': 4}
+  [17/100] 891-3-negative  mean=3.667  {'understanding': 3, 'interpersonal_effectiveness': 5, 'collaboration': 3, 'guided_discovery': 3, 'focus': 4, 'strategy': 4}
+  [18/100] 862-1-positive  mean=4.167  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 5, 'guided_discovery': 4, 'focus': 4, 'strategy': 4}
+  [19/100] 862-1-neutral  mean=3.833  {'understanding': 4, 'interpersonal_effectiveness': 3, 'collaboration': 4, 'guided_discovery': 4, 'focus': 4, 'strategy': 4}
+  [20/100] 862-1-negative  mean=4.167  {'understanding': 4, 'interpersonal_effectiveness': 5, 'collaboration': 4, 'guided_discovery': 4, 'focus': 4, 'strategy': 4}
+  [21/100] 862-2-positive  mean=4.5  {'understanding': 4, 'interpersonal_effectiveness': 5, 'collaboration': 4, 'guided_discovery': 4, 'focus': 5, 'strategy': 5}
+  [22/100] 862-2-neutral  mean=4.333  {'understanding': 4, 'interpersonal_effectiveness': 5, 'collaboration': 5, 'guided_discovery': 4, 'focus': 4, 'strategy': 4}
+  [23/100] 862-2-negative  mean=4.0  {'understanding': 4, 'interpersonal_effectiveness': 5, 'collaboration': 4, 'guided_discovery': 3, 'focus': 4, 'strategy': 4}
+  [24/100] 862-3-positive  mean=4.833  {'understanding': 4, 'interpersonal_effectiveness': 5, 'collaboration': 5, 'guided_discovery': 4, 'focus': 5, 'strategy': 6}
+  [25/100] 862-3-neutral  mean=4.167  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 4, 'guided_discovery': 4, 'focus': 4, 'strategy': 5}
+  [26/100] 862-3-negative  mean=4.0  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 4, 'guided_discovery': 4, 'focus': 4, 'strategy': 4}
+  [27/100] 1141-1-neutral  mean=4.167  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 4, 'guided_discovery': 4, 'focus': 5, 'strategy': 4}
+  [28/100] 1141-1-positive  mean=3.833  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 3, 'guided_discovery': 4, 'focus': 4, 'strategy': 4}
+  [29/100] 1141-1-negative  mean=4.0  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 4, 'guided_discovery': 4, 'focus': 4, 'strategy': 4}
+  [30/100] 1141-2-positive  mean=4.167  {'understanding': 4, 'interpersonal_effectiveness': 5, 'collaboration': 4, 'guided_discovery': 3, 'focus': 4, 'strategy': 5}
+  [31/100] 1141-2-neutral  mean=4.167  {'understanding': 4, 'interpersonal_effectiveness': 5, 'collaboration': 4, 'guided_discovery': 4, 'focus': 4, 'strategy': 4}
+  [32/100] 1141-2-negative  mean=4.0  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 3, 'guided_discovery': 4, 'focus': 4, 'strategy': 5}
+  [33/100] 1141-3-positive  mean=4.333  {'understanding': 4, 'interpersonal_effectiveness': 5, 'collaboration': 5, 'guided_discovery': 4, 'focus': 4, 'strategy': 4}
+  [34/100] 1141-3-neutral  mean=3.833  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 3, 'guided_discovery': 3, 'focus': 5, 'strategy': 4}
+  [35/100] 1141-3-negative  mean=4.333  {'understanding': 4, 'interpersonal_effectiveness': 5, 'collaboration': 5, 'guided_discovery': 4, 'focus': 4, 'strategy': 4}
+  [36/100] 979-1-positive  mean=4.333  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 5, 'guided_discovery': 5, 'focus': 4, 'strategy': 4}
+  [37/100] 979-1-neutral  mean=4.333  {'understanding': 5, 'interpersonal_effectiveness': 4, 'collaboration': 5, 'guided_discovery': 4, 'focus': 4, 'strategy': 4}
+  [38/100] 979-1-negative  mean=4.167  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 4, 'guided_discovery': 4, 'focus': 4, 'strategy': 5}
+  [39/100] 979-2-positive  mean=4.333  {'understanding': 4, 'interpersonal_effectiveness': 5, 'collaboration': 4, 'guided_discovery': 4, 'focus': 4, 'strategy': 5}
+  [40/100] 979-2-neutral  mean=4.167  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 4, 'guided_discovery': 4, 'focus': 4, 'strategy': 5}
+  [41/100] 979-2-negative  mean=4.167  {'understanding': 5, 'interpersonal_effectiveness': 4, 'collaboration': 4, 'guided_discovery': 4, 'focus': 4, 'strategy': 4}
+  [42/100] 979-3-positive  mean=4.167  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 4, 'guided_discovery': 4, 'focus': 5, 'strategy': 4}
+  [43/100] 979-3-neutral  mean=4.0  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 4, 'guided_discovery': 4, 'focus': 4, 'strategy': 4}
+  [44/100] 979-3-negative  mean=4.0  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 4, 'guided_discovery': 4, 'focus': 4, 'strategy': 4}
+  [45/100] 394-1-positive  mean=4.0  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 4, 'guided_discovery': 4, 'focus': 4, 'strategy': 4}
+  [46/100] 394-1-neutral  mean=4.0  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 3, 'guided_discovery': 4, 'focus': 4, 'strategy': 5}
+  [47/100] 394-1-negative  mean=4.0  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 4, 'guided_discovery': 4, 'focus': 4, 'strategy': 4}
+  [48/100] 394-2-positive  mean=4.833  {'understanding': 5, 'interpersonal_effectiveness': 5, 'collaboration': 5, 'guided_discovery': 5, 'focus': 4, 'strategy': 5}
+  [49/100] 394-2-neutral  mean=4.167  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 4, 'guided_discovery': 4, 'focus': 4, 'strategy': 5}
+  [50/100] 394-2-negative  mean=4.167  {'understanding': 5, 'interpersonal_effectiveness': 4, 'collaboration': 3, 'guided_discovery': 4, 'focus': 4, 'strategy': 5}
+  [51/100] 394-3-positive  mean=4.167  {'understanding': 5, 'interpersonal_effectiveness': 4, 'collaboration': 4, 'guided_discovery': 4, 'focus': 4, 'strategy': 4}
+  [52/100] 394-3-neutral  mean=3.833  {'understanding': 3, 'interpersonal_effectiveness': 4, 'collaboration': 4, 'guided_discovery': 4, 'focus': 4, 'strategy': 4}
+  [53/100] 394-3-negative  mean=4.167  {'understanding': 5, 'interpersonal_effectiveness': 4, 'collaboration': 4, 'guided_discovery': 4, 'focus': 4, 'strategy': 4}
+  [54/100] 981-1-positive  mean=4.167  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 4, 'guided_discovery': 4, 'focus': 5, 'strategy': 4}
+  [55/100] 981-1-neutral  mean=4.167  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 5, 'guided_discovery': 4, 'focus': 4, 'strategy': 4}
+  [56/100] 981-1-negative  mean=3.833  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 3, 'guided_discovery': 4, 'focus': 4, 'strategy': 4}
+  [57/100] 981-2-positive  mean=4.0  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 4, 'guided_discovery': 4, 'focus': 4, 'strategy': 4}
+  [58/100] 981-2-neutral  mean=4.0  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 4, 'guided_discovery': 4, 'focus': 4, 'strategy': 4}
+  [59/100] 981-2-negative  mean=4.0  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 3, 'guided_discovery': 4, 'focus': 4, 'strategy': 5}
+  [60/100] 981-3-positive  mean=4.167  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 5, 'guided_discovery': 4, 'focus': 4, 'strategy': 4}
+  [61/100] 981-3-neutral  mean=3.667  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 3, 'guided_discovery': 3, 'focus': 4, 'strategy': 4}
+  [62/100] 981-3-negative  mean=4.0  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 4, 'guided_discovery': 4, 'focus': 4, 'strategy': 4}
+  [63/100] 447-1-positive  mean=4.167  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 4, 'guided_discovery': 4, 'focus': 4, 'strategy': 5}
+  [64/100] 447-1-neutral  mean=4.0  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 4, 'guided_discovery': 4, 'focus': 4, 'strategy': 4}
+  [65/100] 447-1-negative  mean=4.0  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 4, 'guided_discovery': 4, 'focus': 4, 'strategy': 4}
+  [66/100] 447-2-positive  mean=4.5  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 5, 'guided_discovery': 4, 'focus': 4, 'strategy': 6}
+  [67/100] 447-2-neutral  mean=3.833  {'understanding': 4, 'interpersonal_effectiveness': 3, 'collaboration': 4, 'guided_discovery': 4, 'focus': 4, 'strategy': 4}
+  [68/100] 447-2-negative  mean=4.167  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 4, 'guided_discovery': 5, 'focus': 4, 'strategy': 4}
+  [69/100] 447-3-positive  mean=3.667  {'understanding': 4, 'interpersonal_effectiveness': 3, 'collaboration': 4, 'guided_discovery': 3, 'focus': 4, 'strategy': 4}
+  [70/100] 447-3-neutral  mean=3.833  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 4, 'guided_discovery': 3, 'focus': 4, 'strategy': 4}
+  [71/100] 447-3-negative  mean=4.0  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 4, 'guided_discovery': 4, 'focus': 4, 'strategy': 4}
+  [72/100] 354-1-positive  mean=4.0  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 4, 'guided_discovery': 4, 'focus': 4, 'strategy': 4}
+  [73/100] 354-1-neutral  mean=4.167  {'understanding': 5, 'interpersonal_effectiveness': 4, 'collaboration': 4, 'guided_discovery': 4, 'focus': 4, 'strategy': 4}
+  [74/100] 354-1-negative  mean=4.0  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 4, 'guided_discovery': 4, 'focus': 4, 'strategy': 4}
+  [75/100] 354-2-positive  mean=4.5  {'understanding': 4, 'interpersonal_effectiveness': 5, 'collaboration': 5, 'guided_discovery': 4, 'focus': 5, 'strategy': 4}
+  [76/100] 354-2-neutral  mean=4.167  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 4, 'guided_discovery': 4, 'focus': 4, 'strategy': 5}
+  [77/100] 354-2-negative  mean=4.167  {'understanding': 4, 'interpersonal_effectiveness': 5, 'collaboration': 4, 'guided_discovery': 4, 'focus': 4, 'strategy': 4}
+  [78/100] 354-3-positive  mean=4.0  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 4, 'guided_discovery': 4, 'focus': 4, 'strategy': 4}
+  [79/100] 354-3-neutral  mean=4.167  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 4, 'guided_discovery': 4, 'focus': 4, 'strategy': 5}
+  [80/100] 354-3-negative  mean=3.667  {'understanding': 4, 'interpersonal_effectiveness': 3, 'collaboration': 3, 'guided_discovery': 3, 'focus': 5, 'strategy': 4}
+  [81/100] 574-1-positive  mean=4.333  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 5, 'guided_discovery': 4, 'focus': 5, 'strategy': 4}
+  [82/100] 574-1-neutral  mean=4.0  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 4, 'guided_discovery': 4, 'focus': 4, 'strategy': 4}
+  [83/100] 574-1-negative  mean=4.0  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 4, 'guided_discovery': 3, 'focus': 4, 'strategy': 5}
+  [84/100] 574-2-positive  mean=4.167  {'understanding': 5, 'interpersonal_effectiveness': 4, 'collaboration': 4, 'guided_discovery': 4, 'focus': 4, 'strategy': 4}
+  [85/100] 574-2-neutral  mean=4.0  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 4, 'guided_discovery': 4, 'focus': 4, 'strategy': 4}
+  [86/100] 574-2-negative  mean=4.0  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 4, 'guided_discovery': 4, 'focus': 4, 'strategy': 4}
+  [87/100] 574-3-positive  mean=4.167  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 4, 'guided_discovery': 4, 'focus': 4, 'strategy': 5}
+  [88/100] 574-3-neutral  mean=4.0  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 4, 'guided_discovery': 4, 'focus': 4, 'strategy': 4}
+  [89/100] 574-3-negative  mean=4.0  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 4, 'guided_discovery': 4, 'focus': 4, 'strategy': 4}
+  [90/100] 1440-1-positive  mean=4.167  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 4, 'guided_discovery': 4, 'focus': 4, 'strategy': 5}
+  [91/100] 1440-1-neutral  mean=4.0  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 4, 'guided_discovery': 4, 'focus': 4, 'strategy': 4}
+  [92/100] 1440-1-negative  mean=4.167  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 3, 'guided_discovery': 4, 'focus': 5, 'strategy': 5}
+  [93/100] 1440-2-positive  mean=4.333  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 4, 'guided_discovery': 4, 'focus': 4, 'strategy': 6}
+  [94/100] 1440-2-neutral  mean=4.0  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 4, 'guided_discovery': 4, 'focus': 4, 'strategy': 4}
+  [95/100] 1440-2-negative  mean=4.0  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 4, 'guided_discovery': 4, 'focus': 4, 'strategy': 4}
+  [96/100] 1440-3-positive  mean=4.0  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 4, 'guided_discovery': 4, 'focus': 4, 'strategy': 4}
+  [97/100] 1440-3-neutral  mean=4.0  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 4, 'guided_discovery': 3, 'focus': 4, 'strategy': 5}
+  [98/100] 1440-3-negative  mean=3.833  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 4, 'guided_discovery': 3, 'focus': 4, 'strategy': 4}
+  [99/100] 1117-1-positive  mean=4.0  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 4, 'guided_discovery': 4, 'focus': 4, 'strategy': 4}
+  [100/100] 1117-1-neutral  mean=3.833  {'understanding': 4, 'interpersonal_effectiveness': 4, 'collaboration': 3, 'guided_discovery': 4, 'focus': 4, 'strategy': 4}
+
+scored   : 200 / 200
+passed   : 0  (mean >= 5.0)  -> sad_dialogues_claude-sonnet_stage2_pass.jsonl
+rejected : 200  -> sad_dialogues_claude-sonnet_stage2_reject.jsonl
+item means:
+  understanding                4.03
+  interpersonal_effectiveness  4.09
+  collaboration                4.04
+  guided_discovery             3.91
+  focus                        4.13
+  strategy                     4.24
+  would pass at threshold 4.0: 168
+  would pass at threshold 4.5: 5
+  would pass at threshold 5.0: 0
+  would pass at threshold 5.5: 0

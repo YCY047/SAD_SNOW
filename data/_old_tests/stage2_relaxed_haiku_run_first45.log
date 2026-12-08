@@ -1,0 +1,63 @@
+input=sad_dialogues_claude-sonnet_stage1_pass.jsonl  model=haiku  threshold=5.0
+45 dialogues, 0 already scored, 45 to score (270 API calls)
+claude CLI: C:\Users\cathy\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\claude-code\2.1.335\b4d854cb6e07\claude.exe
+  [1/45] 323-2-positive  mean=5.0  {'understanding': 5, 'interpersonal_effectiveness': 5, 'collaboration': 5, 'guided_discovery': 5, 'focus': 5, 'strategy': 5}
+  [2/45] 323-1-positive  mean=5.0  {'understanding': 5, 'interpersonal_effectiveness': 5, 'collaboration': 5, 'guided_discovery': 5, 'focus': 5, 'strategy': 5}
+  [3/45] 323-1-neutral  mean=5.0  {'understanding': 5, 'interpersonal_effectiveness': 5, 'collaboration': 5, 'guided_discovery': 5, 'focus': 5, 'strategy': 5}
+  [4/45] 323-1-negative  mean=5.0  {'understanding': 5, 'interpersonal_effectiveness': 5, 'collaboration': 5, 'guided_discovery': 5, 'focus': 5, 'strategy': 5}
+  [5/45] 323-2-neutral  mean=4.833  {'understanding': 5, 'interpersonal_effectiveness': 5, 'collaboration': 5, 'guided_discovery': 5, 'focus': 4, 'strategy': 5}
+  [6/45] 323-2-negative  mean=4.667  {'understanding': 5, 'interpersonal_effectiveness': 5, 'collaboration': 4, 'guided_discovery': 5, 'focus': 4, 'strategy': 5}
+  [7/45] 323-3-neutral  mean=5.0  {'understanding': 5, 'interpersonal_effectiveness': 5, 'collaboration': 5, 'guided_discovery': 5, 'focus': 5, 'strategy': 5}
+  [8/45] 323-3-positive  mean=5.167  {'understanding': 5, 'interpersonal_effectiveness': 5, 'collaboration': 5, 'guided_discovery': 5, 'focus': 5, 'strategy': 6}
+  [9/45] 317-1-neutral  mean=5.0  {'understanding': 5, 'interpersonal_effectiveness': 5, 'collaboration': 5, 'guided_discovery': 5, 'focus': 5, 'strategy': 5}
+  [10/45] 323-3-negative  mean=4.0  {'understanding': 3, 'interpersonal_effectiveness': 3, 'collaboration': 5, 'guided_discovery': 4, 'focus': 5, 'strategy': 4}
+  [11/45] 317-1-positive  mean=5.0  {'understanding': 5, 'interpersonal_effectiveness': 5, 'collaboration': 5, 'guided_discovery': 5, 'focus': 5, 'strategy': 5}
+  [12/45] 317-1-negative  mean=4.833  {'understanding': 4, 'interpersonal_effectiveness': 5, 'collaboration': 5, 'guided_discovery': 5, 'focus': 5, 'strategy': 5}
+  [13/45] 317-2-positive  mean=4.833  {'understanding': 5, 'interpersonal_effectiveness': 5, 'collaboration': 5, 'guided_discovery': 4, 'focus': 5, 'strategy': 5}
+  [14/45] 317-3-positive  mean=5.0  {'understanding': 5, 'interpersonal_effectiveness': 5, 'collaboration': 5, 'guided_discovery': 5, 'focus': 5, 'strategy': 5}
+  [15/45] 317-2-neutral  mean=5.0  {'understanding': 5, 'interpersonal_effectiveness': 5, 'collaboration': 5, 'guided_discovery': 5, 'focus': 5, 'strategy': 5}
+  [16/45] 317-2-negative  mean=4.833  {'understanding': 4, 'interpersonal_effectiveness': 5, 'collaboration': 5, 'guided_discovery': 5, 'focus': 5, 'strategy': 5}
+  [17/45] 317-3-neutral  mean=4.5  {'understanding': 5, 'interpersonal_effectiveness': 5, 'collaboration': 5, 'guided_discovery': 3, 'focus': 4, 'strategy': 5}
+  [18/45] 72-1-positive  mean=5.0  {'understanding': 5, 'interpersonal_effectiveness': 5, 'collaboration': 5, 'guided_discovery': 5, 'focus': 5, 'strategy': 5}
+  [19/45] 317-3-negative  mean=4.833  {'understanding': 4, 'interpersonal_effectiveness': 5, 'collaboration': 5, 'guided_discovery': 5, 'focus': 5, 'strategy': 5}
+  [20/45] 72-1-neutral  mean=4.667  {'understanding': 5, 'interpersonal_effectiveness': 3, 'collaboration': 5, 'guided_discovery': 5, 'focus': 5, 'strategy': 5}
+  [21/45] 72-1-negative  mean=4.833  {'understanding': 4, 'interpersonal_effectiveness': 5, 'collaboration': 5, 'guided_discovery': 5, 'focus': 5, 'strategy': 5}
+  [22/45] 72-2-negative  mean=5.0  {'understanding': 5, 'interpersonal_effectiveness': 5, 'collaboration': 5, 'guided_discovery': 5, 'focus': 5, 'strategy': 5}
+  [23/45] 72-2-neutral  mean=4.833  {'understanding': 5, 'interpersonal_effectiveness': 5, 'collaboration': 5, 'guided_discovery': 5, 'focus': 4, 'strategy': 5}
+  [24/45] 72-2-positive  mean=5.0  {'understanding': 5, 'interpersonal_effectiveness': 5, 'collaboration': 5, 'guided_discovery': 5, 'focus': 5, 'strategy': 5}
+  [25/45] 72-3-neutral  mean=5.0  {'understanding': 5, 'interpersonal_effectiveness': 5, 'collaboration': 5, 'guided_discovery': 5, 'focus': 5, 'strategy': 5}
+  [26/45] 556-1-positive  mean=5.0  {'understanding': 5, 'interpersonal_effectiveness': 5, 'collaboration': 5, 'guided_discovery': 5, 'focus': 5, 'strategy': 5}
+  [27/45] 72-3-positive  mean=5.0  {'understanding': 5, 'interpersonal_effectiveness': 5, 'collaboration': 5, 'guided_discovery': 5, 'focus': 5, 'strategy': 5}
+  [28/45] 72-3-negative  mean=5.0  {'understanding': 5, 'interpersonal_effectiveness': 5, 'collaboration': 5, 'guided_discovery': 5, 'focus': 5, 'strategy': 5}
+  [29/45] 556-1-neutral  mean=5.0  {'understanding': 5, 'interpersonal_effectiveness': 5, 'collaboration': 5, 'guided_discovery': 5, 'focus': 5, 'strategy': 5}
+  [30/45] 556-2-positive  mean=5.0  {'understanding': 5, 'interpersonal_effectiveness': 5, 'collaboration': 5, 'guided_discovery': 5, 'focus': 5, 'strategy': 5}
+  [31/45] 556-1-negative  mean=4.833  {'understanding': 5, 'interpersonal_effectiveness': 5, 'collaboration': 5, 'guided_discovery': 4, 'focus': 5, 'strategy': 5}
+  [32/45] 556-2-neutral  mean=5.0  {'understanding': 5, 'interpersonal_effectiveness': 5, 'collaboration': 5, 'guided_discovery': 5, 'focus': 5, 'strategy': 5}
+  [33/45] 556-2-negative  mean=5.0  {'understanding': 5, 'interpersonal_effectiveness': 5, 'collaboration': 5, 'guided_discovery': 5, 'focus': 5, 'strategy': 5}
+  [34/45] 556-3-positive  mean=5.0  {'understanding': 5, 'interpersonal_effectiveness': 5, 'collaboration': 5, 'guided_discovery': 5, 'focus': 5, 'strategy': 5}
+  [35/45] 556-3-neutral  mean=4.833  {'understanding': 5, 'interpersonal_effectiveness': 5, 'collaboration': 5, 'guided_discovery': 4, 'focus': 5, 'strategy': 5}
+  [36/45] 556-3-negative  mean=4.667  {'understanding': 5, 'interpersonal_effectiveness': 3, 'collaboration': 5, 'guided_discovery': 5, 'focus': 5, 'strategy': 5}
+  [37/45] 239-1-positive  mean=5.167  {'understanding': 5, 'interpersonal_effectiveness': 5, 'collaboration': 5, 'guided_discovery': 5, 'focus': 5, 'strategy': 6}
+  [38/45] 239-1-neutral  mean=5.0  {'understanding': 5, 'interpersonal_effectiveness': 5, 'collaboration': 5, 'guided_discovery': 5, 'focus': 5, 'strategy': 5}
+  [39/45] 239-2-positive  mean=5.0  {'understanding': 5, 'interpersonal_effectiveness': 5, 'collaboration': 5, 'guided_discovery': 5, 'focus': 5, 'strategy': 5}
+  [40/45] 239-1-negative  mean=4.833  {'understanding': 4, 'interpersonal_effectiveness': 5, 'collaboration': 5, 'guided_discovery': 5, 'focus': 5, 'strategy': 5}
+  [41/45] 239-2-neutral  mean=5.0  {'understanding': 5, 'interpersonal_effectiveness': 5, 'collaboration': 5, 'guided_discovery': 5, 'focus': 5, 'strategy': 5}
+  [42/45] 239-2-negative  mean=4.5  {'understanding': 4, 'interpersonal_effectiveness': 5, 'collaboration': 3, 'guided_discovery': 5, 'focus': 5, 'strategy': 5}
+  [43/45] 239-3-positive  mean=5.0  {'understanding': 5, 'interpersonal_effectiveness': 5, 'collaboration': 5, 'guided_discovery': 5, 'focus': 5, 'strategy': 5}
+  [44/45] 239-3-neutral  mean=4.833  {'understanding': 5, 'interpersonal_effectiveness': 5, 'collaboration': 5, 'guided_discovery': 4, 'focus': 5, 'strategy': 5}
+  [45/45] 239-3-negative  mean=4.5  {'understanding': 4, 'interpersonal_effectiveness': 3, 'collaboration': 5, 'guided_discovery': 5, 'focus': 5, 'strategy': 5}
+
+scored   : 45 / 45
+passed   : 27  (mean >= 5.0)  -> sad_dialogues_claude-sonnet_stage2_relaxed_pass.jsonl
+rejected : 18  -> sad_dialogues_claude-sonnet_stage2_relaxed_reject.jsonl
+item means:
+  understanding                4.80
+  interpersonal_effectiveness  4.82
+  collaboration                4.93
+  guided_discovery             4.84
+  focus                        4.91
+  strategy                     5.02
+  would pass at threshold 4.0: 45
+  would pass at threshold 4.5: 44
+  would pass at threshold 5.0: 27
+  would pass at threshold 5.5: 0
