@@ -1,34 +1,33 @@
 """
 Stage 2 filtering: CTRS scoring with an LLM judge (lab Qwen by default, --provider openai for GPT-3.5).
 
-  Input  : stage-1 output, data/sad_dialogues_claude-sonnet_stage1_pass.jsonl
+  Input  : stage-1 output, 2_stage1/pass.jsonl
   Judge  : only the dialogue goes in ("Counselor: ..." / "Client: ...", one line each),
            no intake form, plan or attitude.
   Scoring: 6 CTRS items (prompt/ctrs_criteria_sad.md), one API call per item,
            so 6 calls per dialogue; each item is scored 0-6.
-  Filter : mean of the 6 scores < 5.0 -> rejected.
+  Filter : mean of the 6 scores < threshold (default 5.0) -> rejected.
+           (The official per-attitude cut is in filter_stage2_final.py.)
 
-Scores are cached in <name>_scores.jsonl as they finish, so the script can be stopped
-and re-run, and a different --threshold re-splits pass/reject without any API call.
+Scores are cached in 3_stage2/<template>/scores.jsonl as they finish, so the script can be
+stopped and re-run, and a different --threshold re-splits pass/reject without any API call.
 
-Usage:
-  python filter_stage2_ctrs.py --dry-run             # print one full prompt, no API call
-  python filter_stage2_ctrs.py --limit 3             # score the first 3 dialogues only
-  python filter_stage2_ctrs.py                       # score everything
-  python filter_stage2_ctrs.py --threshold 4.5       # re-split with a looser cut (cached scores)
+Usage (from the project root or this folder):
+  python sad_dialogues/filter_stage2_ctrs.py --dry-run                        # print one prompt, no API call
+  python sad_dialogues/filter_stage2_ctrs.py --provider claude-cli --template relaxed --limit 3
+  python sad_dialogues/filter_stage2_ctrs.py --provider claude-cli --template relaxed
+  python sad_dialogues/filter_stage2_ctrs.py --provider claude-cli --template relaxed --threshold 4.5
 
-Environment (.env in this folder or qwen_connecting/.env):
+Environment (.env in the project root or qwen_connecting/.env):
   --provider qwen (default): QWEN_API_KEY, QWEN_BASE_URL, QWEN_MODEL
   --provider openai        : OPENAI_API_KEY, OPENAI_BASE_URL optional (model gpt-3.5-turbo)
   --provider claude-cli    : signed-in Claude CLI, no key (model haiku; --model sonnet to change)
   CTRS_MODEL optional, overrides the judge model name for any provider
 
-Output (next to the input file, original files are never modified):
-  <stem>_stage2_scores.jsonl   one line per scored dialogue: 6 scores, explanations, mean
-  <stem>_stage2_pass.jsonl     dialogues with mean >= threshold (original record + ctrs fields)
-  <stem>_stage2_reject.jsonl   dialogues with mean <  threshold
-  With --template relaxed / therapist_only the same three files are named
-  <stem>_stage2_relaxed_*.jsonl / <stem>_stage2_therapist_only_*.jsonl.
+Output (one folder per template, the input file is never modified):
+  3_stage2/<template>/scores.jsonl   one line per scored dialogue: 6 scores, explanations, mean
+  3_stage2/<template>/pass.jsonl     dialogues with mean >= threshold (original record + ctrs fields)
+  3_stage2/<template>/reject.jsonl   dialogues with mean <  threshold
 """
 
 import argparse
@@ -41,15 +40,17 @@ import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
-BASE = Path(__file__).resolve().parent
-DEFAULT_INPUT = BASE / "data" / "sad_dialogues_claude-sonnet_stage1_pass.jsonl"
+HERE = Path(__file__).resolve().parent   # sad_dialogues/
+ROOT = HERE.parent                        # project root: .env, qwen_connecting/, generate_dialogues.py
+DEFAULT_INPUT = HERE / "2_stage1" / "pass.jsonl"
+OUT_ROOT = HERE / "3_stage2"
 TEMPLATES = {
-    "strict": BASE / "prompt" / "ctrs_evaluation.md",
-    "relaxed": BASE / "prompt" / "ctrs_evaluation_relaxed.md",  # no "any deficiency -> 4 or lower"
+    "strict": HERE / "prompt" / "ctrs_evaluation.md",
+    "relaxed": HERE / "prompt" / "ctrs_evaluation_relaxed.md",  # no "any deficiency -> 4 or lower"
     # relaxed + "rate only the therapist; don't deduct for client resistance"
-    "therapist_only": BASE / "prompt" / "ctrs_evaluation_therapist_only.md",
+    "therapist_only": HERE / "prompt" / "ctrs_evaluation_therapist_only.md",
 }
-CRITERIA_MD = BASE / "prompt" / "ctrs_criteria_sad.md"
+CRITERIA_MD = HERE / "prompt" / "ctrs_criteria_sad.md"
 
 DEFAULT_THRESHOLD = 5.0
 TEMPERATURE = 0
@@ -110,6 +111,7 @@ def judge_config(provider: str, model_arg):
 
 def make_client(provider, api_key, base_url):
     if provider == "claude-cli":
+        sys.path.insert(0, str(ROOT))
         from generate_dialogues import ClaudeCLI  # same CLI wrapper the dialogues were made with
         cli = ClaudeCLI()
         print(f"claude CLI: {cli.exe}")
@@ -195,13 +197,12 @@ def main():
     args = ap.parse_args()
 
     src = Path(args.input)
-    stem = src.with_suffix("")
-    stem = Path(str(stem).removesuffix("_stage1_pass"))
-    # each template writes its own files, so runs with different templates never overwrite each other
-    tag = "stage2" if args.template == "strict" else f"stage2_{args.template}"
-    scores_path = Path(f"{stem}_{tag}_scores.jsonl")
-    pass_path = Path(f"{stem}_{tag}_pass.jsonl")
-    reject_path = Path(f"{stem}_{tag}_reject.jsonl")
+    # each template writes its own folder, so runs with different templates never overwrite each other
+    out_dir = OUT_ROOT / args.template
+    out_dir.mkdir(parents=True, exist_ok=True)
+    scores_path = out_dir / "scores.jsonl"
+    pass_path = out_dir / "pass.jsonl"
+    reject_path = out_dir / "reject.jsonl"
 
     template = TEMPLATES[args.template].read_text(encoding="utf-8")
     items = load_items()
@@ -216,8 +217,8 @@ def main():
         return
 
     from dotenv import load_dotenv
-    load_dotenv(BASE / "qwen_connecting" / ".env")
-    load_dotenv(BASE / ".env")
+    load_dotenv(ROOT / "qwen_connecting" / ".env")
+    load_dotenv(ROOT / ".env")
     api_key, base_url, model = judge_config(args.provider, args.model)
 
     # cached complete scores; --limit restricts the run to the first N input dialogues
@@ -262,8 +263,8 @@ def main():
 
     scored = passed + rejected
     print(f"\nscored   : {len(scored)} / {len(records)}" + (f"  ({missing} not scored yet)" if missing else ""))
-    print(f"passed   : {len(passed)}  (mean >= {args.threshold})  -> {pass_path.name}")
-    print(f"rejected : {len(rejected)}  -> {reject_path.name}")
+    print(f"passed   : {len(passed)}  (mean >= {args.threshold})  -> {pass_path.relative_to(HERE)}")
+    print(f"rejected : {len(rejected)}  -> {reject_path.relative_to(HERE)}")
     if scored:
         print("item means:")
         for name in items:

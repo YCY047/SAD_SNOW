@@ -6,13 +6,14 @@ Stage 1 filtering: rule-based checks, no LLM.
   2. Format : every non-empty line of the raw dialogue must start with "Counselor:" or
               "Client:" (plain string match). Any other line rejects the dialogue.
 
-Usage:
-  python filter_stage1_rules.py                                   # default input below
-  python filter_stage1_rules.py data/sad_dialogues_gpt-4o.jsonl  # any other run
+Usage (from the project root or this folder):
+  python sad_dialogues/filter_stage1_rules.py                       # 1_dialogues/dialogues_claude-sonnet.jsonl
+  python sad_dialogues/filter_stage1_rules.py path/to/other.jsonl   # any other run
 
-Output (next to the input file):
-  <name>_stage1_pass.jsonl     dialogues that pass both rules
-  <name>_stage1_reject.jsonl   rejected dialogues, with a "stage1_reasons" field
+Output (the input file is never modified):
+  2_stage1/pass.jsonl     dialogues that pass both rules
+  2_stage1/reject.jsonl   rejected dialogues, with a "stage1_reasons" field
+  For an input other than the default, the files are 2_stage1/<input name>_pass/_reject.jsonl.
 """
 
 import json
@@ -20,7 +21,9 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-DEFAULT_INPUT = Path(__file__).parent / "data" / "sad_dialogues_claude-sonnet.jsonl"
+HERE = Path(__file__).resolve().parent
+DEFAULT_INPUT = HERE / "1_dialogues" / "dialogues_claude-sonnet.jsonl"
+OUT_DIR = HERE / "2_stage1"
 MIN_TURNS, MAX_TURNS = 20, 35
 PREFIXES = ("Counselor:", "Client:")
 
@@ -44,7 +47,7 @@ def check(rec: dict) -> list:
 
 
 def main():
-    src = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_INPUT
+    src = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else DEFAULT_INPUT
     records = [json.loads(l) for l in src.read_text(encoding="utf-8").splitlines() if l.strip()]
 
     passed, rejected, why = [], [], Counter()
@@ -56,16 +59,17 @@ def main():
         else:
             passed.append(rec)
 
-    stem = src.with_suffix("")
-    for path, rows in [(Path(f"{stem}_stage1_pass.jsonl"), passed),
-                       (Path(f"{stem}_stage1_reject.jsonl"), rejected)]:
+    prefix = "" if src == DEFAULT_INPUT else f"{src.stem}_"
+    OUT_DIR.mkdir(exist_ok=True)
+    pass_path, reject_path = OUT_DIR / f"{prefix}pass.jsonl", OUT_DIR / f"{prefix}reject.jsonl"
+    for path, rows in [(pass_path, passed), (reject_path, rejected)]:
         with path.open("w", encoding="utf-8") as f:
             for r in rows:
                 f.write(json.dumps(r, ensure_ascii=False) + "\n")
 
     print(f"input    : {src} ({len(records)} dialogues)")
-    print(f"passed   : {len(passed)}  -> {stem.name}_stage1_pass.jsonl")
-    print(f"rejected : {len(rejected)}  -> {stem.name}_stage1_reject.jsonl")
+    print(f"passed   : {len(passed)}  -> {pass_path.relative_to(HERE)}")
+    print(f"rejected : {len(rejected)}  -> {reject_path.relative_to(HERE)}")
     for k, v in why.items():
         print(f"  {k}: {v}")
 

@@ -3,24 +3,23 @@ Compare stage-2 CTRS scores from different templates on the same dialogues.
 Reads only the score files; writes nothing.
 
 Usage:
-  python compare_stage2_templates.py                                  # strict vs relaxed, judge haiku
-  python compare_stage2_templates.py --templates strict relaxed therapist_only
-  python compare_stage2_templates.py --judge sonnet
+  python sad_dialogues/compare_stage2_templates.py                                  # strict vs relaxed, judge haiku
+  python sad_dialogues/compare_stage2_templates.py --templates strict relaxed therapist_only
+  python sad_dialogues/compare_stage2_templates.py --judge sonnet
 Only dialogues scored by every listed template are compared. Spearman is for the first two.
 """
 
 import argparse
 import json
 import statistics as st
-import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
-DATA = Path(__file__).resolve().parent / "data"
-STEM = "sad_dialogues_claude-sonnet"
+HERE = Path(__file__).resolve().parent
+
+
 def score_file(template):
-    tag = "stage2" if template == "strict" else f"stage2_{template}"
-    return DATA / f"{STEM}_{tag}_scores.jsonl"
+    return HERE / "3_stage2" / template / "scores.jsonl"
 ITEMS = ["understanding", "interpersonal_effectiveness", "collaboration",
          "guided_discovery", "focus", "strategy"]
 THRESHOLDS = [4.0, 4.5, 5.0, 5.5]

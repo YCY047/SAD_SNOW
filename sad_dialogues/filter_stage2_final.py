@@ -1,7 +1,8 @@
 """
 Stage 2, final rule: per-attitude cut on the relaxed CTRS scores (judge: Claude Haiku).
 
-  Scores : data/sad_dialogues_claude-sonnet_stage2_relaxed_scores.jsonl
+  Input  : 2_stage1/pass.jsonl
+  Scores : 3_stage2/relaxed/scores.jsonl
            (filter_stage2_ctrs.py --provider claude-cli --template relaxed)
   Rule   : within each attitude (positive / neutral / negative) separately, find the
            mean CTRS score of the dialogue at the 75% rank (rank = round(0.75 * n)),
@@ -9,12 +10,12 @@ Stage 2, final rule: per-attitude cut on the relaxed CTRS scores (judge: Claude 
            kept, so slightly more than 75% of each attitude stays.
 
 Reads only; writes new files (no existing file is changed):
-  data/sad_dialogues_final.jsonl           kept dialogues (original record + ctrs fields)
-  data/sad_dialogues_final.csv             the same, one row per dialogue, easy to read
-  data/sad_dialogues_final_rejected.jsonl  removed dialogues
+  4_final/final.jsonl           kept dialogues (original record + ctrs fields)
+  4_final/final.csv             the same, one row per dialogue, easy to read
+  4_final/final_rejected.jsonl  removed dialogues
 
 Usage:
-  python filter_stage2_final.py
+  python sad_dialogues/filter_stage2_final.py   (from the project root or this folder)
 """
 
 import json
@@ -23,15 +24,16 @@ from pathlib import Path
 
 import pandas as pd
 
-DATA = Path(__file__).resolve().parent / "data"
-DIALOGUES = DATA / "sad_dialogues_claude-sonnet_stage1_pass.jsonl"
-SCORES = DATA / "sad_dialogues_claude-sonnet_stage2_relaxed_scores.jsonl"
+HERE = Path(__file__).resolve().parent
+DIALOGUES = HERE / "2_stage1" / "pass.jsonl"
+SCORES = HERE / "3_stage2" / "relaxed" / "scores.jsonl"
 JUDGE = "haiku"
 KEEP_FRACTION = 0.75
 
-OUT_KEEP = DATA / "sad_dialogues_final.jsonl"
-OUT_CSV = DATA / "sad_dialogues_final.csv"
-OUT_REJECT = DATA / "sad_dialogues_final_rejected.jsonl"
+OUT_DIR = HERE / "4_final"
+OUT_KEEP = OUT_DIR / "final.jsonl"
+OUT_CSV = OUT_DIR / "final.csv"
+OUT_REJECT = OUT_DIR / "final_rejected.jsonl"
 
 
 def key(r):
@@ -66,6 +68,7 @@ def main():
                "ctrs_cutoff": cutoff[d["attitude"]]}
         (kept if s["mean"] >= cutoff[d["attitude"]] - 1e-9 else rejected).append(rec)
 
+    OUT_DIR.mkdir(exist_ok=True)
     for path, rows in [(OUT_KEEP, kept), (OUT_REJECT, rejected)]:
         with path.open("w", encoding="utf-8") as f:
             for r in rows:
@@ -85,7 +88,7 @@ def main():
     cases = {d["row_id"] for d in dialogues}
     print(f"cases {len(cases)}, kept per case: min {min(per_case[c] for c in cases)}, "
           f"max {max(per_case[c] for c in cases)}")
-    print(f"-> {OUT_KEEP.name}, {OUT_CSV.name}, {OUT_REJECT.name}")
+    print(f"-> 4_final/{OUT_KEEP.name}, {OUT_CSV.name}, {OUT_REJECT.name}")
 
 
 if __name__ == "__main__":
